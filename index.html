@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dari Abang Teknik untuk Adek Teknik ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(135deg,#ffd5e8,#eedcff,#ffe8ee);
+ color:#914c75;
+ text-align:center;
+ overflow-x:hidden;
+}
+.page{
+ display:none;
+ min-height:100vh;
+ padding:25px 15px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+}
+.page.active{display:flex}
+.card{
+ width:100%;
+ max-width:450px;
+ background:#ffffffed;
+ padding:28px 20px;
+ border-radius:30px;
+ box-shadow:0 15px 45px #b85b9740;
+ border:2px solid white;
+}
+h1{color:#ec599c;font-size:27px}
+h2{color:#d94d91}
+p{line-height:1.7}
+button{
+ border:none;
+ border-radius:30px;
+ padding:14px 22px;
+ margin:8px;
+ background:#f16ca8;
+ color:white;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+ box-shadow:0 5px 15px #e17baa44;
+}
+button:active{transform:scale(.93)}
+.secondary{background:#ae82df}
+.cat{font-size:78px;animation:bounce 1.5s infinite}
+@keyframes bounce{
+ 50%{transform:translateY(-12px)}
+}
+.small{font-size:12px;color:#ae8ca5}
+
+/* Kado */
+.gift{
+ position:relative;
+ width:190px;
+ height:170px;
+ margin:45px auto 20px;
+ cursor:pointer;
+ animation:beat 1s infinite;
+}
+@keyframes beat{
+ 50%{transform:scale(1.08)}
+}
+.box{
+ position:absolute;
+ bottom:0;
+ left:10px;
+ width:170px;
+ height:115px;
+ background:#ff75ae;
+ border-radius:20px;
+ box-shadow:inset -9px -8px #e95598;
+}
+.box:before{
+ content:"";
+ position:absolute;
+ left:70px;
+ width:30px;
+ height:100%;
+ background:#ffe2ef;
+}
+.lid{
+ position:absolute;
+ top:23px;
+ left:0;
+ width:190px;
+ height:45px;
+ background:#ff9bc7;
+ border-radius:15px;
+ z-index:3;
+ transition:1s;
+}
+.lid:before{
+ content:"";
+ position:absolute;
+ left:80px;
+ width:30px;
+ height:45px;
+ background:#ffe2ef;
+}
+.bow{
+ position:absolute;
+ top:-8px;
+ left:75px;
+ z-index:4;
+ font-size:48px;
+ transition:1s;
+}
+.gift.open{animation:none}
+.gift.open .lid{
+ transform:translateY(-100px) rotate(-20deg);
+}
+.gift.open .bow{
+ transform:translateY(-115px) rotate(30deg);
+}
+.letter{
+ display:none;
+ background:#fff0f7;
+ border-radius:20px;
+ padding:20px;
+ margin-top:20px;
+ animation:appear .8s;
+}
+.letter.show{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px) scale(.8)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Hati */
+.heart{
+ position:fixed;
+ bottom:-40px;
+ pointer-events:none;
+ animation:float 5s linear forwards;
+ z-index:10;
+}
+@keyframes float{
+ to{
+  transform:translateY(-110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+.meter{
+ height:13px;
+ background:#f8d4e6;
+ border-radius:20px;
+ overflow:hidden;
+}
+#bar{
+ height:100%;
+ width:0;
+ background:#ef65a5;
+ transition:.5s;
+}
+.gamebox{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ width:85px;
+ height:85px;
+ background:#ffe0ef;
+ border-radius:20px;
+ font-size:40px;
+ margin:7px;
+ cursor:pointer;
+ transition:.3s;
+}
+.gamebox:hover{transform:rotate(8deg) scale(1.1)}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN 1 -->
+<section class="page active" id="p1">
+<div class="card">
+ <div class="cat">🐱</div>
+ <h1>HALOOO ADEK TEKNIK! 💗</h1>
+ <h2>🚨 PEMBERITAHUAN DARURAT 🚨</h2>
+ <p>Telah ditemukan seorang abang teknik yang sedang mengalami gangguan sistem.</p>
+ <p>Gejala: kangen adek, takut adek marah, dan ingin minta maaf. 😭</p>
+ <h2>STATUS: BUTUH ADEK ❤️</h2>
+ <button onclick="go(2)">BUKA MISI RAHASIA 💌</button>
+ <p class="small">Powered by cinta, bukan sekadar listrik.</p>
+</div>
+</section>
+
+<!-- HALAMAN 2 -->
+<section class="page" id="p2">
+<div class="card">
+ <h1>🎁 HADIAH DARI ABANG TEKNIK</h1>
+ <p>Ada hadiah spesial buat adek.</p>
+ <p><b>KLIK KADO DI BAWAH INI!</b></p>
+
+ <div class="gift" id="gift" onclick="openGift()">
+  <div class="lid"></div>
+  <div class="bow">🎀</div>
+  <div class="box"></div>
+ </div>
+
+ <div class="letter" id="giftLetter">
+  <div style="font-size:65px">💖</div>
+  <h2>HADIAHNYA ADALAH...</h2>
+  <h1>1000 PELUK VIRTUAL! 🤗</h1>
+  <p>Satu hati yang selalu ingin belajar memahami adek.</p>
+  <p>Dan bonus: abang yang siap memperbaiki bug hubungan. 😂</p>
+  <button onclick="go(3)">LANJUT, ABANG! ➜</button>
+ </div>
+</div>
+</section>
+
+<!-- HALAMAN 3 -->
+<section class="page" id="p3">
+<div class="card">
+ <div class="cat">🥺🐱</div>
+ <h1>SIDANG PERMINTAAN MAAF</h1>
+ <p>Yang terhormat Adek Teknik...</p>
+ <p>Abang mengakui bahwa terkadang abang melakukan kesalahan dan membuat adek kesal.</p>
+ <p>Abang nggak mau menganggap perasaan adek sepele. Abang mau belajar memperbaiki semuanya.</p>
+
+ <h3>TINGKAT PENYESALAN ABANG</h3>
+ <div class="meter"><div id="bar"></div></div>
+ <h2 id="score">0%</h2>
+
+ <button onclick="add()">TAMBAH PENYESALAN 😭</button>
+ <p id="joke">Tekan tombol untuk menjalankan sistem penyesalan.</p>
+ <button class="secondary" onclick="go(4)">LANJUT KE MINI GAME 🎮</button>
+</div>
+</section>
+
+<!-- HALAMAN 4 -->
+<section class="page" id="p4">
+<div class="card">
+ <div class="cat">🐻💗</div>
+ <h1>MINI GAME ANAK TEKNIK</h1>
+ <h2>TEBAK HADIAH! 🎁</h2>
+ <p>Adek pilih satu kotak. Jangan sampai salah server ya! 😂</p>
+
+ <div>
+  <div class="gamebox" onclick="pick(0)">🎁</div>
+  <div class="gamebox" onclick="pick(1)">🎁</div>
+  <div class="gamebox" onclick="pick(2)">🎁</div>
+ </div>
+
+ <h2 id="prize">Hadiah masih terkunci...</h2>
+ <p id="counter">Kotak terbuka: 0/3</p>
+ <button class="secondary" onclick="go(5)">BUKA SURAT ABANG 💌</button>
+</div>
+</section>
+
+<!-- HALAMAN 5 -->
+<section class="page" id="p5">
+<div class="card">
+ <div class="cat">🐱❤️🐻</div>
+ <h1>SURAT CINTA DARI ABANG TEKNIK</h1>
+
+ <div class="letter show">
+  <div style="font-size:55px">💌</div>
+  <h2>Untuk Adek Teknik Tersayang</h2>
+
+  <p>Adek, abang mau minta maaf ya kalau abang pernah membuat adek kecewa, kesal, atau sedih.</p>
+
+  <p>Abang tahu hubungan bukan tentang siapa yang paling benar, tetapi tentang bagaimana kita mau saling memahami dan memperbaiki kesalahan.</p>
+
+  <p>Kalau abang adalah sebuah program, adek adalah bagian paling berharga dari sistem abang.</p>
+
+  <p>Kalau ada bug, abang siap debugging. Kalau ada error, abang siap memperbaiki. Tapi abang nggak mau hubungan kita di-uninstall. 😭</p>
+
+  <h2>ABANG SAYANG ADEK! ❤️</h2>
+  <p>— Dari Abang Teknik untuk Adek Teknik 💗</p>
+ </div>
+
+ <button onclick="celebrate()">KIRIM PELUK VIRTUAL 🤗</button>
+ <div id="end"></div>
+ <button class="secondary" onclick="go(1)">ULANGI DARI AWAL 🔄</button>
+</div>
+</section>
+
+<script>
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function heart(){
+ let e=document.createElement('div');
+ e.className='heart';
+ e.innerHTML=['💗','💕','💖','🌸','✨','❤️']
+ [Math.floor(Math.random()*6)];
+ e.style.left=Math.random()*100+'vw';
+ e.style.fontSize=(20+Math.random()*25)+'px';
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),5000);
+}
+setInterval(heart,500);
+
+function openGift(){
+ let g=document.getElementById('gift');
+ if(g.classList.contains('open'))return;
+ g.classList.add('open');
+ setTimeout(()=>{
+  document.getElementById('giftLetter').classList.add('show');
+  for(let i=0;i<35;i++){
+   setTimeout(heart,i*70);
+  }
+ },900);
+}
+
+let score=0;
+let jokes=[
+ "Maaf ya adek, CPU abang sudah panas karena mikirin adek! 😭",
+ "Sistem abang mendeteksi kesalahan: kurang memahami adek.",
+ "Abang sedang melakukan debugging hati. 🥺",
+ "Penyesalan abang sudah melebihi kapasitas RAM!",
+ "Abang mau membuktikan perubahan, bukan cuma berkata-kata. ❤️"
+];
+
+function add(){
+ score=Math.min(score+20,100);
+ document.getElementById('bar').style.width=score+'%';
+ document.getElementById('score').innerText=score+'%';
+ document.getElementById('joke').innerText=
+ jokes[Math.floor(Math.random()*jokes.length)];
+}
+
+let prizes=[
+ "SELAMAT! Adek mendapatkan 1000 peluk virtual! 🤗",
+ "WOW! Adek mendapatkan satu hati penuh cinta! 💗",
+ "BONUS! Adek adalah admin utama hati abang! 👑"
+];
+let used=[];
+
+function pick(i){
+ if(used.includes(i)){
+  document.getElementById('prize').innerText=
+  "Kotak ini sudah dibuka, adek! Coba kotak lain. 😂";
+  return;
+ }
+ used.push(i);
+ document.getElementById('prize').innerText=prizes[i];
+ document.getElementById('counter').innerText=
+ "Kotak terbuka: "+used.length+"/3";
+ if(used.length===3){
+  document.getElementById('prize').innerText+=
+  " SEMUA HADIAH BERHASIL DIKUMPULKAN! 🎉";
+ }
+}
+
+function celebrate(){
+ for(let i=0;i<70;i++){
+  setTimeout(heart,i*40);
+ }
+ document.getElementById('end').innerHTML=
+ "<h2>💗 PELUK VIRTUAL TERKIRIM! 💗</h2>"+
+ "<p>Semoga adek tersenyum hari ini. Abang tetap mau belajar menjadi lebih baik. 🥺</p>"+
+ "<h1>LOVE YOU ADEK TEKNIK! ❤️</h1>";
+}
+</script>
+</body>
+</html>
